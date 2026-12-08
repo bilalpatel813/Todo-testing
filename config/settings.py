@@ -29,7 +29,9 @@ SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 
 DEBUG = os.getenv("DJANGO_DEBUG", "False").lower() == "true"
 ALLOWED_HOSTS = ['.railway.app', '.up.railway.app', 'localhost', '127.0.0.1']
-
+CORS_ALLOWED_ORIGINS = [
+    "https://todo-testing-ten.vercel.app",
+]
 CSRF_TRUSTED_ORIGINS = [
     f"https://{os.environ['RAILWAY_PUBLIC_DOMAIN']}"
 ] if os.getenv("RAILWAY_PUBLIC_DOMAIN") else []
